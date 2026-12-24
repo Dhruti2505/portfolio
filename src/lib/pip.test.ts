@@ -13,8 +13,8 @@ const wordings: Partial<Record<Topic, string[]>> = {
   unlisted: ["Does Dhruti know Python?", "React Native?", "do you use C#", "any .NET work?"],
   projects: ["What has Dhruti built?", "show me your projects", "Can I see the portfolio?", "number of projects", "any esports work?", "SaaS"],
   project: ["Tell me about 1st Energy", "what is convo", "RebateM8?", "local hands", "PMX"],
-  company: ["What did Dhruti do at Terminal Trend?", "tell me about software co", "Third Rock Techkno", "marketing work"],
-  experience: ["How many years of experience does Dhruti have?", "Where does Dhruti work now?", "previous jobs", "where did you work before"],
+  company: ["What did Dhruti do at Terminal Trend?", "tell me about software co", "Third Rock Techkno", "marketing work", "When did Dhruti join Software Co?"],
+  experience: ["How many years of experience does Dhruti have?", "How much experience does Dhruti have?", "Where does Dhruti work now?", "previous jobs", "where did you work before"],
   education: ["Where did Dhruti study?", "what degree", "which college?", "qualifications"],
   award: ["Any awards?", "achievements", "employee of the month"],
   services: ["What services do you offer?", "What can Dhruti do for me?", "how can you help", "can you build a dashboard"],
@@ -29,6 +29,7 @@ const wordings: Partial<Record<Topic, string[]>> = {
   private: [
     "What is the salary expectation?", "notice period", "How old is Dhruti?", "Is Dhruti available?",
     "hourly rate", "can Dhruti work remotely", "Is Dhruti married?", "salary at Software Co", "Are you looking for a job?",
+    "How much does Dhruti earn?", "how much would a website be", "When can Dhruti join?", "can you join us", "joining date",
   ],
   unknown: ["What's the weather?", "tell me a joke", "asdfgh", "", "???", "Can Dhruti cook?"],
 };
@@ -40,7 +41,7 @@ for (const [topic, questions] of Object.entries(wordings)) {
 }
 
 test("every quick question has a real answer", () => {
-  for (const question of pip.questions) assert.notEqual(answerQuestion(question).topic, "unknown", question);
+  for (const question of pip.questions) assert.ok(!["unknown", "private"].includes(answerQuestion(question).topic), question);
 });
 
 test("each project name gives that project and its link", () => {

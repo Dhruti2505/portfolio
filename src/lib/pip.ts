@@ -20,8 +20,8 @@ const contactLink = { label: `Message ${firstName}`, href: "#contact" };
 
 // Phrases are matched as whole words; a trailing * also matches longer endings.
 const PRIVATE = [
-  "salary", "ctc", "pay", "paid", "rate", "rates", "price*", "pricing", "cost*", "charge*", "budget", "how much", "notice", "looking for a",
-  "available", "availability", "join*", "remote*", "relocat*", "freelanc*", "part time", "open to", "age", "how old",
+  "salary", "ctc", "pay", "paid", "rate", "rates", "price*", "pricing", "cost*", "charge*", "budget", "earn*", "how much is", "how much would", "how much will", "how much for", "how much do you make", "how much does dhruti make", "notice", "looking for a",
+  "available", "availability", "joining", "join us", "join our", "join my", "can join", "can you join", "can dhruti join", "remote*", "relocat*", "freelanc*", "part time", "open to", "age", "how old",
   "birthday", "born", "married", "boyfriend", "husband", "family", "religion", "hobby", "hobbies", "home address",
 ];
 
