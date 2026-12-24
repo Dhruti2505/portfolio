@@ -1,3 +1,5 @@
+import { basePath } from "../lib/basePath.ts";
+
 export const profile = {
   name: "Dhruti Shah",
   firstName: "Dhruti",
@@ -6,8 +8,8 @@ export const profile = {
   location: "Ahmedabad, Gujarat",
   email: "dhrutishah2505@gmail.com",
   linkedin: "https://www.linkedin.com/in/dhruti2510",
-  cv: "/Dhruti_Shah_Resume.pdf",
-  photo: "/dhruti.png",
+  cv: `${basePath}/Dhruti_Shah_Resume.pdf`,
+  photo: `${basePath}/dhruti.png`,
 };
 
 export const navLinks = [

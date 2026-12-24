@@ -3,9 +3,13 @@
 Next.js, TypeScript, Tailwind CSS and Motion.
 
 - `npm run dev` starts the site on http://localhost:3000
-- `npm run build` makes the production build
+- `npm run build` writes the finished site to `out/`
 - `npm run lint` checks the code
 - `npm test` checks Pip's answers
+
+## Going live
+
+Every push to `main` runs `.github/workflows/deploy.yml`, which tests and builds the site and publishes it at https://dhruti2505.github.io/portfolio/. The site lives under `/portfolio` there, so links to files in `public/` need `basePath` from `src/lib/basePath.ts` in front.
 
 ## Editing
 
