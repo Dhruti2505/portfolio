@@ -25,7 +25,7 @@ export const builds = ["dashboards", "SaaS products", "real-time chat", "complex
 
 export const stats = [
   { prefix: "", value: 6, suffix: "+", label: "Years of experience" },
-  { prefix: "", value: 6, suffix: "", label: "Projects since 2023" },
+  { prefix: "", value: 9, suffix: "", label: "Projects built" },
   { prefix: "$", value: 52, suffix: "M+", label: "Potential rebates on 1st Energy" },
   { prefix: "", value: 2, suffix: "×", label: "Employee of the Month" },
 ];
@@ -54,18 +54,18 @@ export const services = [
   },
 ] as const;
 
-export const categories = ["All", "Energy", "SaaS", "Real-time", "Full Stack", "Esports"] as const;
+export const categories = ["All", "Energy", "SaaS", "Real-time", "Full Stack", "Esports", "Finance", "Food"] as const;
 export type Category = (typeof categories)[number];
 
 export type Project = {
-  id: "energy" | "rebate" | "pmx" | "convo" | "hands" | "standoff";
+  id: "energy" | "rebate" | "pmx" | "convo" | "hands" | "standoff" | "crediks" | "vaghaar" | "pradip";
   name: string;
   kind: string;
   role: string;
-  url: string;
+  url?: string;
   categories: Category[];
   summary: string;
-  highlights: string[];
+  highlights?: string[];
   tech: string[];
   metric?: string;
 };
@@ -161,6 +161,35 @@ export const projects: Project[] = [
       "Reusable Ant Design component library",
     ],
     tech: ["React 18", "Vite", "Redux Toolkit", "Ant Design"],
+  },
+  {
+    id: "crediks",
+    name: "Crediks",
+    kind: "Accounting software",
+    role: "Full Stack",
+    categories: ["Finance", "Full Stack"],
+    summary: "Accounting software for sales, purchases, expenses and bank accounts.",
+    tech: ["React", "Material UI", "Redux", "React Hook Form", "Node.js"],
+  },
+  {
+    id: "vaghaar",
+    name: "Vaghaar",
+    kind: "Restaurant website (UK)",
+    role: "Full Stack",
+    url: "https://vaghaar.co.uk/",
+    categories: ["Food", "Full Stack"],
+    summary: "Website for an Indian restaurant in the UK.",
+    tech: ["React.js", "Redux", "PHP"],
+  },
+  {
+    id: "pradip",
+    name: "Pradip Sweets",
+    kind: "Sweets shop website (London)",
+    role: "Full Stack",
+    url: "https://pradipsweets.co.uk/",
+    categories: ["Food", "Full Stack"],
+    summary: "Fully dynamic website for an Indian sweets and savouries shop in Harrow.",
+    tech: ["React.js", "Redux", "PHP"],
   },
 ];
 

@@ -141,6 +141,80 @@ const covers: Record<Project["id"], Cover> = {
       </>
     ),
   },
+  crediks: {
+    background: "#7f9fc4",
+    art: (
+      <>
+        <rect x="40" y="28" width="172" height="190" rx="12" fill="#f5f9ff" />
+        {bar(58, 46, 64, "#1d3a5f", 8)}
+        {[68, 94, 120, 146].map((y, i) => (
+          <g key={y}>
+            {bar(58, y + 6, [52, 66, 44, 58][i], "#a9bfdb")}
+            {bar(166, y + 6, 30, i % 2 ? "#d9596b" : "#2f8f6b")}
+            {bar(58, y + 20, 138, "#dde8f6", 2)}
+          </g>
+        ))}
+        <path className="play:animate-draw" pathLength={1} d="M58 190l28-8 26 5 30-14 26 4 28-12" fill="none" stroke="#1d3a5f" strokeWidth="3" strokeLinecap="round" />
+        {[176, 160, 144, 128].map((y, i) => (
+          <g key={y} className="art play:animate-drop" style={after(i * 0.15)}>
+            <rect x="228" y={y} width="56" height="16" rx="8" fill="#e0a92e" />
+            <rect x="228" y={y} width="56" height="12" rx="6" fill="#ffd166" />
+          </g>
+        ))}
+      </>
+    ),
+  },
+  vaghaar: {
+    background: "#a8b85a",
+    art: (
+      <>
+        {[124, 160, 196].map((x, i) => (
+          <path key={x} className="play:animate-draw" style={after(i * 0.2)} pathLength={1} d={`M${x} 84c-12-12 12-22 0-34s8-16 2-24`} fill="none" stroke="#f6fadf" strokeWidth="4" strokeLinecap="round" />
+        ))}
+        {[[112, 98], [136, 90], [160, 97], [184, 89], [208, 98]].map(([x, y], i) => (
+          <circle key={x} className="art play:animate-pop" style={after(0.3 + i * 0.12)} cx={x} cy={y} r="5" fill={i % 2 ? "#c23b22" : "#f2b632"} />
+        ))}
+        <path d="M84 118H62a10 10 0 0 0 0 20h28M236 118h22a10 10 0 0 1 0 20h-28" fill="none" stroke="#2b2f14" strokeWidth="7" />
+        <path d="M80 112h160c0 44-34 68-80 68s-80-24-80-68z" fill="#2b2f14" />
+        <ellipse cx="160" cy="112" rx="80" ry="13" fill="#454b22" />
+        <ellipse cx="160" cy="113" rx="68" ry="9" fill="#e58a2b" />
+        {[130, 160, 190].map((x, i) => (
+          <path key={x} className="art origin-bottom play:animate-grow" style={after(i * 0.1)} d={`M${x} 178c9 9 11 14 11 20a11 11 0 0 1-22 0c0-6 4-9 11-20z`} fill="#f0672e" />
+        ))}
+      </>
+    ),
+  },
+  pradip: {
+    background: "#e88fb4",
+    art: (
+      <>
+        <rect x="58" y="34" width="204" height="184" rx="14" fill="#8a1f4d" />
+        <rect x="68" y="44" width="184" height="174" rx="8" fill="#fff3e0" />
+        {[0, 1, 2, 3, 4, 5].map((i) => {
+          const x = 100 + (i % 3) * 60;
+          const y = 84 + Math.floor(i / 3) * 70;
+          return (
+            <g key={i}>
+              <circle cx={x} cy={y} r="27" fill="#f6d9b0" />
+              <g className="art play:animate-pop" style={after(i * 0.12)}>
+                {i % 2 ? (
+                  <>
+                    <circle cx={x} cy={y} r="18" fill="#ee9a2d" />
+                    <circle cx={x} cy={y} r="4" fill="#5f8f3a" />
+                  </>
+                ) : (
+                  <>
+                    <path d={`M${x} ${y - 21}l17 21-17 21-17-21z`} fill="#fffdf6" stroke="#d9b98a" strokeWidth="2" />
+                    <path d={`M${x} ${y - 9}l7 9-7 9-7-9z`} fill="#c9ced6" />
+                  </>
+                )}
+              </g>
+            </g>
+          );
+        })}
+      </>
+    ),
+  },
 };
 
 export function ProjectCover({ id }: { id: Project["id"] }) {

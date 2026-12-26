@@ -8,7 +8,12 @@ import { easeOut, Reveal } from "./Motion";
 import { ProjectCover } from "./ProjectCover";
 
 // Column spans out of 6, so each row of the full list mixes card sizes.
-const mosaic = ["lg:col-span-4", "lg:col-span-2", "lg:col-span-3", "lg:col-span-3", "lg:col-span-2", "lg:col-span-4"];
+const mosaic = [
+  "lg:col-span-4", "lg:col-span-2",
+  "lg:col-span-3", "lg:col-span-3",
+  "lg:col-span-2", "lg:col-span-4",
+  "lg:col-span-2", "lg:col-span-2", "lg:col-span-2",
+];
 
 export function Projects() {
   const [active, setActive] = useState<Category>("All");
@@ -21,7 +26,7 @@ export function Projects() {
         <Reveal>
           <h2 className="text-4xl font-bold sm:text-5xl">Things I&apos;ve built</h2>
           <p className="mt-4 max-w-lg text-lg text-muted">
-            Six products I&apos;ve built since 2023. Covers are illustrations, and each title links to the live site.
+            Nine products I&apos;ve built. Covers are illustrations, and titles with an arrow link to the live site.
           </p>
           <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
             {categories.map((category) => (
@@ -85,10 +90,14 @@ function ProjectCard({ project, span, ref }: ProjectCardProps) {
       </div>
       <div className="p-6">
         <h3 className="text-2xl font-bold">
-          <a href={project.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-3 hover:text-accent">
-            {project.name}
-            <ArrowUpRight size={20} aria-hidden className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </a>
+          {project.url ? (
+            <a href={project.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-3 hover:text-accent">
+              {project.name}
+              <ArrowUpRight size={20} aria-hidden className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+          ) : (
+            project.name
+          )}
         </h3>
         <p className="mt-1 text-sm text-accent">{project.kind}, {project.role}</p>
         <p className="mt-3 leading-relaxed text-soft sm:min-h-[3.3rem]">{project.summary}</p>
@@ -102,9 +111,11 @@ function ProjectCard({ project, span, ref }: ProjectCardProps) {
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3, ease: easeOut }}
             >
-              <ul className="list-disc space-y-2 pl-5 pt-3 text-soft marker:text-accent">
-                {project.highlights.map((item) => <li key={item}>{item}</li>)}
-              </ul>
+              {project.highlights && (
+                <ul className="list-disc space-y-2 pl-5 pt-3 text-soft marker:text-accent">
+                  {project.highlights.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              )}
               <p className="pt-4 text-sm text-fg">{project.tech.join(", ")}</p>
             </motion.div>
           )}

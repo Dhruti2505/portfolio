@@ -10,9 +10,9 @@ const wordings: Partial<Record<Topic, string[]>> = {
   about: ["Who is Dhruti?", "Tell me about Dhruti", "Tell me about yourself", "Why should I hire Dhruti?", "What does Dhruti do?"],
   skills: ["What are Dhruti's skills?", "tech stack?", "Which technologies does she know"],
   skill: ["Does Dhruti know React?", "experience with next.js?", "have you used MongoDB", "Can they do TypeScript", "any Angular?"],
-  unlisted: ["Does Dhruti know Python?", "React Native?", "do you use C#", "any .NET work?"],
-  projects: ["What has Dhruti built?", "show me your projects", "Can I see the portfolio?", "number of projects", "any esports work?", "SaaS"],
-  project: ["Tell me about 1st Energy", "what is convo", "RebateM8?", "local hands", "PMX"],
+  unlisted: ["Does Dhruti know Python?", "React Native?", "do you use C#", "any .NET work?", "Laravel?"],
+  projects: ["What has Dhruti built?", "show me your projects", "Can I see the portfolio?", "number of projects", "any esports work?", "SaaS", "any accounting work?", "restaurant websites"],
+  project: ["Tell me about 1st Energy", "what is convo", "RebateM8?", "local hands", "PMX", "Crediks", "what is vaghar", "Pradip"],
   company: ["What did Dhruti do at Terminal Trend?", "tell me about software co", "Third Rock Techkno", "marketing work", "When did Dhruti join Software Co?"],
   experience: ["How many years of experience does Dhruti have?", "How much experience does Dhruti have?", "Where does Dhruti work now?", "previous jobs", "where did you work before"],
   education: ["Where did Dhruti study?", "what degree", "which college?", "qualifications"],
@@ -48,13 +48,18 @@ test("each project name gives that project and its link", () => {
   for (const project of projects) {
     const answer = answerQuestion(`What is ${project.name}?`);
     assert.ok(answer.text.includes(project.summary), project.name);
-    assert.equal(answer.link?.href, project.url);
+    assert.equal(answer.link?.href, project.url ?? "#projects");
   }
 });
 
 test("a skill answer names the projects that used it", () => {
   const { text } = answerQuestion("Does Dhruti know Zustand?");
   assert.ok(text.includes("Convo") && !text.includes("PMX"));
+});
+
+test("skills from the newer projects name those projects", () => {
+  assert.match(answerQuestion("Does Dhruti know PHP?").text, /Vaghaar, Pradip Sweets/);
+  assert.match(answerQuestion("Redux?").text, /PMX.*Crediks/);
 });
 
 test("a skill missing from the profile is never claimed", () => {

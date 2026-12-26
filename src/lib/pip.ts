@@ -31,7 +31,7 @@ const UNLISTED: Record<string, string[]> = {
   Python: ["python", "django"],
   Java: ["java", "spring boot"],
   "C# / .NET": ["c#", "net", "dotnet"],
-  PHP: ["php", "laravel"],
+  Laravel: ["laravel"],
   Vue: ["vue", "vuejs", "vue js"],
   Svelte: ["svelte"],
   Flutter: ["flutter"],
@@ -56,7 +56,7 @@ const SKILLS: Record<string, string[]> = {
   HTML5: ["html", "html5"],
   CSS3: ["css", "css3"],
   Vite: ["vite"],
-  "Redux Toolkit": ["redux"],
+  Redux: ["redux"],
   "RTK Query": ["rtk"],
   Axios: ["axios"],
   "Socket.IO": ["socket io", "socket", "sockets", "socketio", "websocket*"],
@@ -69,6 +69,7 @@ const SKILLS: Record<string, string[]> = {
   Zod: ["zod"],
   "Node.js": ["node", "nodejs", "node js"],
   Express: ["express", "expressjs"],
+  PHP: ["php"],
   MongoDB: ["mongo", "mongodb", "mongoose"],
   JWT: ["jwt"],
   Git: ["git"],
@@ -89,12 +90,17 @@ const PROJECT_NAMES: Record<(typeof projects)[number]["id"], string[]> = {
   convo: ["convo"],
   hands: ["local hands", "localhands"],
   standoff: ["standoff"],
+  crediks: ["crediks", "credik"],
+  vaghaar: ["vaghaar", "vaghar"],
+  pradip: ["pradip"],
 };
 
 const PROJECT_TYPES: Partial<Record<Category, string[]>> = {
   Energy: ["energy", "rebate*"],
   SaaS: ["saas"],
   Esports: ["esport*", "gaming", "tournament*"],
+  Finance: ["finance", "accounting"],
+  Food: ["food", "restaurant*"],
 };
 
 const COMPANY_NAMES: Record<string, string[]> = {
@@ -187,7 +193,7 @@ const TOPICS: { topic: Topic; phrases: string[]; answer: () => Omit<Answer, "top
     topic: "projects",
     phrases: ["project*", "portfolio", "built", "build", "products", "apps", "case studies", "what has dhruti made", "work samples"],
     answer: () => ({
-      text: `${firstName} has built ${projects.length} products since 2023. Ask me about any of them:`,
+      text: `${firstName} has built ${projects.length} products. Ask me about any of them:`,
       items: projects.map(({ name, kind }) => `${name}: ${kind}`),
       link: { label: "See projects", href: "#projects" },
     }),
@@ -245,7 +251,7 @@ function removePhrases(text: string, phrases: string[]) {
 }
 
 function describeSkill(name: string) {
-  const usedIn = projects.filter(({ tech, highlights }) => [...tech, ...highlights].some((line) => line.includes(name)));
+  const usedIn = projects.filter(({ tech, highlights = [] }) => [...tech, ...highlights].some((line) => line.includes(name)));
   if (usedIn.length) return `${name}: used on ${usedIn.map((project) => project.name).join(", ")}.`;
   const job = experience.find(({ points }) => points.some((point) => point.includes(name)));
   if (job) return `${name}: ${job.points.find((point) => point.includes(name))} (${job.company})`;
@@ -277,7 +283,7 @@ function answerProject(text: string): Answer | null {
     topic: "project",
     text: `${project.name} (${project.kind}). ${project.summary} ${firstName}'s role: ${project.role}. Built with ${project.tech.join(", ")}.`,
     items: project.highlights,
-    link: { label: `Open ${project.name}`, href: project.url },
+    link: project.url ? { label: `Open ${project.name}`, href: project.url } : { label: "See projects", href: "#projects" },
   };
 }
 

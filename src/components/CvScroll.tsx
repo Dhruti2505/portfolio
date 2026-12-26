@@ -89,7 +89,7 @@ function CvText() {
         {projects.map(({ id, name, url, kind, role, tech, highlights }) => (
           <CvEntry
             key={id}
-            title={<a href={url} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-4">{name}</a>}
+            title={url ? <a href={url} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-4">{name}</a> : name}
             detail={`${kind}, ${role}`}
             points={highlights}
             note={tech.join(", ")}
