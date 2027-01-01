@@ -12,7 +12,7 @@ const wordings: Partial<Record<Topic, string[]>> = {
   skill: ["Does Dhruti know React?", "experience with next.js?", "have you used MongoDB", "Can they do TypeScript", "any Angular?"],
   unlisted: ["Does Dhruti know Python?", "React Native?", "do you use C#", "any .NET work?", "Laravel?"],
   projects: ["What has Dhruti built?", "show me your projects", "Can I see the portfolio?", "number of projects", "any esports work?", "SaaS", "any accounting work?", "restaurant websites"],
-  project: ["Tell me about 1st Energy", "what is convo", "RebateM8?", "local hands", "PMX", "Crediks", "what is vaghar", "Pradip"],
+  project: ["Tell me about 1st Energy", "what is convo", "RebateM8?", "local hands", "PMX", "Credix", "Crediks", "what is vaghar", "Pradip"],
   company: ["What did Dhruti do at Terminal Trend?", "tell me about software co", "Third Rock Techkno", "marketing work", "When did Dhruti join Software Co?"],
   experience: ["How many years of experience does Dhruti have?", "How much experience does Dhruti have?", "Where does Dhruti work now?", "previous jobs", "where did you work before"],
   education: ["Where did Dhruti study?", "what degree", "which college?", "qualifications"],
@@ -59,7 +59,8 @@ test("a skill answer names the projects that used it", () => {
 
 test("skills from the newer projects name those projects", () => {
   assert.match(answerQuestion("Does Dhruti know PHP?").text, /Vaghaar, Pradip Sweets/);
-  assert.match(answerQuestion("Redux?").text, /PMX.*Crediks/);
+  assert.match(answerQuestion("Express?").text, /Credix, Local Hands/);
+  assert.match(answerQuestion("Redux?").text, /Credix.*PMX/);
 });
 
 test("a skill missing from the profile is never claimed", () => {

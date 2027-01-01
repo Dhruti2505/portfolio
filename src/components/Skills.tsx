@@ -17,7 +17,7 @@ export function Skills() {
       <div className="wrap mt-20 grid gap-10 lg:grid-cols-[1fr_2fr]">
         <Reveal>
           <h2 className="text-4xl font-bold leading-tight sm:text-5xl">Tools I work with</h2>
-          <p className="mt-4 max-w-sm text-muted">React and TypeScript every day, with the backend and delivery tools to ship what I build.</p>
+          <p className="mt-4 max-w-sm text-muted">React and TypeScript on the frontend, Node.js, Express and MongoDB on the backend, and the tools to ship it all.</p>
         </Reveal>
         <dl>
           {skillGroups.map(({ title, items }, i) => (

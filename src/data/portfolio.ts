@@ -3,8 +3,8 @@ import { basePath } from "../lib/basePath.ts";
 export const profile = {
   name: "Dhruti Shah",
   firstName: "Dhruti",
-  role: "Frontend Developer",
-  tagline: "I turn complex products into clear, fast web apps with React, Next.js and TypeScript.",
+  role: "Full Stack Developer",
+  tagline: "I turn complex products into clear, fast web apps with React, Next.js and TypeScript, backed by Node.js, Express and MongoDB.",
   location: "Ahmedabad, Gujarat",
   email: "dhrutishah2505@gmail.com",
   linkedin: "https://www.linkedin.com/in/dhruti2510",
@@ -48,7 +48,7 @@ export const services = [
   {
     icon: "backend",
     title: "Backend APIs",
-    text: "REST APIs with Node.js, Express and MongoDB, including JWT auth, validation and CI/CD pipelines.",
+    text: "REST APIs with Node.js, Express and MongoDB, from accounting modules to JWT auth, user roles and CI/CD pipelines.",
     href: "#experience",
     link: "See experience",
   },
@@ -58,7 +58,7 @@ export const categories = ["All", "Energy", "SaaS", "Real-time", "Full Stack", "
 export type Category = (typeof categories)[number];
 
 export type Project = {
-  id: "energy" | "rebate" | "pmx" | "convo" | "hands" | "standoff" | "crediks" | "vaghaar" | "pradip";
+  id: "energy" | "rebate" | "pmx" | "convo" | "hands" | "standoff" | "credix" | "vaghaar" | "pradip";
   name: string;
   kind: string;
   role: string;
@@ -71,6 +71,36 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    id: "credix",
+    name: "Credix",
+    kind: "Accounting software",
+    role: "Full Stack",
+    categories: ["Finance", "Full Stack"],
+    summary: "Accounting software that keeps invoices, bills, payments and the ledger in one place.",
+    highlights: [
+      "React and Material UI screens for sales, purchases, expenses, bank reconciliation and reports",
+      "Backend for invoices, bills and payments",
+      "Core accounting modules: ledger, journal entries and chart of accounts",
+      "Login with user roles and permissions to control who can access what",
+    ],
+    tech: ["React", "Material UI", "Redux Toolkit", "React Hook Form", "Node.js", "Express", "MongoDB"],
+  },
+  {
+    id: "hands",
+    name: "Local Hands",
+    kind: "Local services marketplace",
+    role: "Full Stack",
+    url: "https://local-hands-frontend.vercel.app",
+    categories: ["Full Stack"],
+    summary: "Matches local tasks with workers, backed by a REST API across 12 modules.",
+    highlights: [
+      "JWT auth, refresh tokens, SMS/email OTP and rate limiting",
+      "Fixed approval race conditions so a task can't go to two workers",
+      "Next.js admin dashboard for users, tasks, tickets and content",
+    ],
+    tech: ["Node.js", "Express 5", "MongoDB", "Next.js 16"],
+  },
   {
     id: "energy",
     name: "1st Energy",
@@ -133,21 +163,6 @@ export const projects: Project[] = [
     tech: ["Next.js 16", "TypeScript", "Zustand", "Socket.IO"],
   },
   {
-    id: "hands",
-    name: "Local Hands",
-    kind: "Local services marketplace",
-    role: "Full Stack",
-    url: "https://local-hands-frontend.vercel.app",
-    categories: ["Full Stack"],
-    summary: "Matches local tasks with workers, backed by a REST API across 12 modules.",
-    highlights: [
-      "JWT auth, refresh tokens, SMS/email OTP and rate limiting",
-      "Fixed approval race conditions so a task can't go to two workers",
-      "Next.js admin dashboard for users, tasks, tickets and content",
-    ],
-    tech: ["Node.js", "Express 5", "MongoDB", "Next.js 16"],
-  },
-  {
     id: "standoff",
     name: "STANDOFF",
     kind: "Esports tournament platform",
@@ -161,15 +176,6 @@ export const projects: Project[] = [
       "Reusable Ant Design component library",
     ],
     tech: ["React 18", "Vite", "Redux Toolkit", "Ant Design"],
-  },
-  {
-    id: "crediks",
-    name: "Crediks",
-    kind: "Accounting software",
-    role: "Full Stack",
-    categories: ["Finance", "Full Stack"],
-    summary: "Accounting software for sales, purchases, expenses and bank accounts.",
-    tech: ["React", "Material UI", "Redux", "React Hook Form", "Node.js"],
   },
   {
     id: "vaghaar",
@@ -196,17 +202,17 @@ export const projects: Project[] = [
 export const skillGroups = [
   { title: "Languages", items: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3"] },
   { title: "Frontend", items: ["React 18/19", "Next.js (App Router)", "Vite"] },
+  { title: "Backend", items: ["Node.js", "Express", "MongoDB (Mongoose)", "JWT auth", "REST APIs"] },
   { title: "State & Data", items: ["Redux Toolkit", "RTK Query", "Axios", "Socket.IO"] },
   {
     title: "UI & Forms",
     items: ["Tailwind CSS", "Bootstrap", "Material UI", "shadcn/ui", "Ant Design", "Formik", "React Hook Form", "Zod"],
   },
-  { title: "Backend", items: ["Node.js", "Express", "MongoDB (Mongoose)", "JWT auth", "REST APIs"] },
-  { title: "Tools & DevOps", items: ["Git", "Bitbucket Pipelines", "AWS S3", "Vercel", "ApexCharts"] },
+  { title: "Tools & DevOps", items: ["Git", "Bitbucket Pipelines (CI/CD)", "AWS S3", "Vercel", "ApexCharts"] },
 ];
 
 export const marqueeSkills = [
-  "React", "Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS", "Socket.IO", "Node.js", "Express", "MongoDB", "Ant Design",
+  "React", "Next.js", "TypeScript", "Node.js", "Express", "MongoDB", "Redux Toolkit", "Tailwind CSS", "Socket.IO", "Ant Design",
 ];
 
 export const experience = [
@@ -216,8 +222,9 @@ export const experience = [
     period: "Mar 2023 – Present",
     points: [
       "Built frontends for 6 client and in-house products, including energy rebate, project management, real-time chat and esports platforms.",
-      "Built the frontend for the 1st Energy rebate platforms (VIC & NSW), the company's highest-earning project.",
       "Built a Node.js, Express and MongoDB REST API and set up CI/CD for dev, staging and production.",
+      "Built the frontend for the 1st Energy rebate platforms (VIC & NSW), the company's highest-earning project.",
+      "Built role-based access, complex forms, data tables and dashboards used by admins, installers and reviewers.",
       "Handled the company's marketing and social media, creating reels to promote its brand and products.",
     ],
   },
@@ -252,8 +259,8 @@ export const education = {
 };
 
 export const about = [
-  "I'm a frontend developer with 6+ years of experience building production web apps. I've delivered large SaaS products end to end, including energy rebate platforms for the Australian market.",
-  "I like the hard parts: long forms, role-based access, dashboards and real-time features. I also build REST APIs with Node.js, Express and MongoDB, and I've created reels and social content for Software Co.",
+  "I'm a full stack developer with 6+ years of experience building production web apps. I know React, Next.js and TypeScript in depth, and I've delivered large SaaS products, including energy rebate platforms for the Australian market.",
+  "On the backend I work with Node.js, Express and MongoDB, and I've worked full stack on Credix (accounting software) and Local Hands (a services marketplace). I like the hard parts: long forms, role-based access, dashboards and real-time features. I've also created reels and social content for Software Co.",
 ];
 
 export const process = [
@@ -277,11 +284,11 @@ export const process = [
 export const faqs = [
   {
     question: "What kind of products do you build?",
-    answer: "Mostly SaaS. Recent work covers energy rebates, project management and hiring, real-time chat, a local services marketplace and an esports platform.",
+    answer: "Mostly SaaS. Recent work covers energy rebates, project management and hiring, real-time chat, accounting software, a local services marketplace and an esports platform.",
   },
   {
     question: "Do you work on the backend too?",
-    answer: "Frontend is my main strength, and I build backends as well. For Local Hands I built the REST API across 12 modules with Node.js, Express and MongoDB.",
+    answer: "Yes, I'm a full stack developer. With Node.js, Express and MongoDB, I built the backend for Credix's invoices, payments and ledger, and the Local Hands REST API across 12 modules.",
   },
   {
     question: "Can you add real-time features?",

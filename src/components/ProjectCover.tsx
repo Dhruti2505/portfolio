@@ -141,7 +141,7 @@ const covers: Record<Project["id"], Cover> = {
       </>
     ),
   },
-  crediks: {
+  credix: {
     background: "#7f9fc4",
     art: (
       <>

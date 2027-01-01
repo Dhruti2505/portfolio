@@ -90,7 +90,7 @@ const PROJECT_NAMES: Record<(typeof projects)[number]["id"], string[]> = {
   convo: ["convo"],
   hands: ["local hands", "localhands"],
   standoff: ["standoff"],
-  crediks: ["crediks", "credik"],
+  credix: ["credix", "crediks", "credik"],
   vaghaar: ["vaghaar", "vaghar"],
   pradip: ["pradip"],
 };
